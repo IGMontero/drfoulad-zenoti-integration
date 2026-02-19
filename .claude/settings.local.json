@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep:*)",
+      "Bash(npm install)",
+      "Bash(npm run test:connection:*)",
+      "Bash(npm run dev:*)",
+      "Bash(curl:*)",
+      "Bash(PORT=4000 npx tsx:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npm run test:foulad:*)",
+      "Bash(npm run test:centers:*)",
+      "Bash(npm run test:guest:*)"
+    ]
+  }
+}
