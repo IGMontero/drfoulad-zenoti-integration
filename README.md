@@ -1,100 +1,100 @@
 # Dr. Foulad - Zenoti Integration
 
-Sistema de integración entre formularios de WordPress (Contact Form 7) y Zenoti CRM para la práctica médica de Dr. Foulad.
+Integration system between WordPress forms (Contact Form 7) and Zenoti CRM for Dr. Foulad's medical practice.
 
-## Objetivo
+## Objective
 
-Automatizar el flujo de leads desde el sitio web hacia Zenoti CRM:
+Automate the lead flow from the website to Zenoti CRM:
 
 ```
-WordPress CF7 Form → Nuestro Server → Zenoti API
+WordPress CF7 Form → Our Server → Zenoti API
                          ↓
-                   1. Crear/Buscar Guest
-                   2. Crear Opportunity [AUTO]
-                   3. Agregar notas (historial médico)
+                   1. Create/Find Guest
+                   2. Create Opportunity [AUTO]
+                   3. Add notes (medical history)
 ```
 
-## Estado Actual: Funcionando
+## Current Status: Working
 
-El sistema está **completamente implementado y testeado** en el Training Center (sandbox) de Zenoti.
+The system is **fully implemented and tested** on the Zenoti Training Center (sandbox).
 
-### Completado
-- [x] Proyecto setup (TypeScript, Fastify, Node.js)
-- [x] Cliente Zenoti API con todos los endpoints
-- [x] Mapeo de campos WordPress → Zenoti
-- [x] Endpoint webhook para formularios WordPress
-- [x] Creación de Guests
-- [x] Creación de Opportunities con tag `[AUTO]`
-- [x] Agregado de notas con historial médico
-- [x] Validación y manejo de errores
-- [x] Scripts de testing
-- [x] Testeado en Training Center (sandbox)
+### Completed
+- [x] Project setup (TypeScript, Fastify, Node.js)
+- [x] Zenoti API client with all endpoints
+- [x] WordPress → Zenoti field mapping
+- [x] Webhook endpoint for WordPress forms
+- [x] Guest creation
+- [x] Opportunity creation with `[AUTO]` tag
+- [x] Medical history notes attached to opportunities
+- [x] Validation and error handling
+- [x] Testing scripts
+- [x] Tested on Training Center (sandbox)
 
-### Pendiente
-- [ ] Acceso a WordPress para configurar webhook
-- [ ] Deploy a servidor de producción
-- [ ] Configurar con Center ID de producción
+### Pending
+- [ ] WordPress access to configure webhook
+- [ ] Deploy to production server
+- [ ] Configure with Production Center ID
 
 ---
 
-## Estructura del Proyecto
+## Project Structure
 
 ```
 zenoti-integration/
 ├── src/
 │   ├── server.ts                 # Entry point
-│   ├── app.ts                    # Configuración Fastify
+│   ├── app.ts                    # Fastify configuration
 │   ├── config/
-│   │   └── zenoti.config.ts      # Configuración API Zenoti
+│   │   └── zenoti.config.ts      # Zenoti API configuration
 │   ├── clients/
-│   │   └── zenoti.client.ts      # Cliente HTTP para Zenoti API
+│   │   └── zenoti.client.ts      # HTTP client for Zenoti API
 │   ├── services/
-│   │   ├── guest.service.ts      # Buscar/crear guests
-│   │   ├── opportunity.service.ts # Crear opportunities
-│   │   └── foulad-webhook.service.ts # Orquestación del flujo
+│   │   ├── guest.service.ts      # Find/create guests
+│   │   ├── opportunity.service.ts # Create opportunities
+│   │   └── foulad-webhook.service.ts # Flow orchestration
 │   ├── controllers/
-│   │   └── webhook.controller.ts # Handlers HTTP
+│   │   └── webhook.controller.ts # HTTP handlers
 │   ├── routes/
-│   │   └── webhook.router.ts     # Definición de rutas
+│   │   └── webhook.router.ts     # Route definitions
 │   ├── mappers/
-│   │   └── foulad-form.mapper.ts # Mapeo WordPress → Zenoti
+│   │   └── foulad-form.mapper.ts # WordPress → Zenoti mapping
 │   ├── types/
-│   │   ├── zenoti.types.ts       # Tipos de Zenoti API
-│   │   └── wordpress-form.types.ts # Tipos del form CF7
-│   └── scripts/                  # Scripts de testing
+│   │   ├── zenoti.types.ts       # Zenoti API types
+│   │   └── wordpress-form.types.ts # CF7 form types
+│   └── scripts/                  # Testing scripts
 │       ├── test-connection.ts
 │       ├── list-centers.ts
 │       ├── search-guest.ts
 │       └── test-foulad-flow.ts
-├── .env                          # Variables de entorno (no commitear)
-├── .env.example                  # Ejemplo de variables
+├── .env                          # Environment variables (do not commit)
+├── .env.example                  # Variables template
 ├── package.json
 ├── tsconfig.json
 └── README.md
 ```
 
-## Requisitos
+## Requirements
 
 - Node.js >= 20.0.0
-- npm o yarn
-- Credenciales de Zenoti API
+- npm or yarn
+- Zenoti API credentials
 
-## Instalación
+## Installation
 
 ```bash
-# Clonar repositorio
+# Clone repository
 git clone git@github.com:Radical-Online/drfoulad-zenoti-integration.git
 cd drfoulad-zenoti-integration
 
-# Instalar dependencias
+# Install dependencies
 npm install
 
-# Configurar variables de entorno
+# Configure environment variables
 cp .env.example .env
-# Editar .env con las credenciales reales
+# Edit .env with actual credentials
 ```
 
-## Configuración (.env)
+## Configuration (.env)
 
 ```bash
 PORT=3001
@@ -102,33 +102,33 @@ NODE_ENV=development
 
 # Zenoti API
 ZENOTI_API_BASE_URL=https://api.zenoti.com/v1
-ZENOTI_API_KEY=tu-api-key
-ZENOTI_APPLICATION_ID=tu-application-id
-ZENOTI_SECRET_CODE=tu-secret-code
+ZENOTI_API_KEY=your-api-key
+ZENOTI_APPLICATION_ID=your-application-id
+ZENOTI_SECRET_CODE=your-secret-code
 
 # Center ID
 # Training Center (Sandbox): df2d0e84-3a4d-49b8-b169-863673205ba3
 # Production (Beverly Hills): 29e09227-b4f2-4387-88c3-21c4dc9db303
 ZENOTI_DEFAULT_CENTER_ID=df2d0e84-3a4d-49b8-b169-863673205ba3
 
-# DRY_RUN mode - 'true' para modo seguro (no escribe), 'false' para producción
+# DRY_RUN mode - 'true' for safe mode (no writes), 'false' for production
 ZENOTI_DRY_RUN=false
 
 # Logging
 LOG_LEVEL=info
 ```
 
-## Ejecutar
+## Running
 
-### Desarrollo
+### Development
 
 ```bash
 npm run dev
 ```
 
-El servidor inicia en `http://localhost:3001`
+Server starts at `http://localhost:3001`
 
-### Producción
+### Production
 
 ```bash
 npm run build
@@ -137,17 +137,17 @@ npm start
 
 ## Endpoints
 
-| Método | Endpoint | Descripción |
+| Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/` | Info del servicio |
+| GET | `/` | Service info |
 | GET | `/webhook/health` | Health check |
-| GET | `/webhook/info` | Documentación de endpoints |
-| POST | `/webhook/foulad-form` | **Procesa formulario de Dr. Foulad** |
-| POST | `/webhook/test` | Test (no escribe a Zenoti) |
+| GET | `/webhook/info` | Endpoint documentation |
+| POST | `/webhook/foulad-form` | **Process Dr. Foulad's form** |
+| POST | `/webhook/test` | Test (doesn't write to Zenoti) |
 
 ### POST /webhook/foulad-form
 
-Endpoint principal para recibir datos de WordPress.
+Main endpoint to receive WordPress data.
 
 **Request:**
 ```bash
@@ -163,7 +163,7 @@ curl -X POST "http://localhost:3001/webhook/foulad-form" \
   }'
 ```
 
-**Response exitoso:**
+**Successful Response:**
 ```json
 {
   "success": true,
@@ -182,39 +182,39 @@ curl -X POST "http://localhost:3001/webhook/foulad-form" \
 }
 ```
 
-## Scripts de Testing
+## Testing Scripts
 
 ```bash
-# Probar conexión con Zenoti API
+# Test Zenoti API connection
 npm run test:connection
 
-# Listar centros disponibles
+# List available centers
 npm run test:centers
 
-# Buscar guest por email
+# Search guest by email
 npm run test:guest -- --email=test@example.com
 
-# Probar flujo completo (crea datos en Zenoti)
+# Test complete flow (creates data in Zenoti)
 npm run test:foulad
 ```
 
-## Integración con WordPress
+## WordPress Integration
 
-### Opción 1: Plugin CF7 to Webhook
+### Option 1: CF7 to Webhook Plugin
 
-1. Instalar plugin "CF7 to Webhook" en WordPress
-2. Configurar webhook URL: `https://TU-SERVIDOR/webhook/foulad-form`
-3. Método: POST
+1. Install "CF7 to Webhook" plugin in WordPress
+2. Configure webhook URL: `https://YOUR-SERVER/webhook/foulad-form`
+3. Method: POST
 4. Content-Type: application/json
 
-### Opción 2: Código en functions.php
+### Option 2: Code in functions.php
 
 ```php
 add_action('wpcf7_mail_sent', function($contact_form) {
     $submission = WPCF7_Submission::get_instance();
     if ($submission) {
         $data = $submission->get_posted_data();
-        wp_remote_post('https://TU-SERVIDOR/webhook/foulad-form', [
+        wp_remote_post('https://YOUR-SERVER/webhook/foulad-form', [
             'headers' => ['Content-Type' => 'application/json'],
             'body' => json_encode($data),
             'timeout' => 30
@@ -223,15 +223,15 @@ add_action('wpcf7_mail_sent', function($contact_form) {
 });
 ```
 
-## Campos del Formulario
+## Form Fields
 
-El sistema espera estos campos de WordPress CF7:
+The system expects these fields from WordPress CF7:
 
-| Campo | Tipo | Requerido |
-|-------|------|-----------|
-| `first-name` | string | Si |
-| `last-name` | string | Si |
-| `email` | string | Si |
+| Field | Type | Required |
+|-------|------|----------|
+| `first-name` | string | Yes |
+| `last-name` | string | Yes |
+| `email` | string | Yes |
 | `phone` | string | |
 | `dob` | string (MM/DD/YYYY) | |
 | `sex` | "Male" / "Female" | |
@@ -249,14 +249,14 @@ El sistema espera estos campos de WordPress CF7:
 | `surgery-timeline` | string | |
 | `consent` | string | |
 
-## Identificación de Registros Automáticos
+## Identifying Automatic Records
 
-Los registros creados por este sistema se identifican por:
+Records created by this system are identified by:
 
-1. **Título de Opportunity**: Prefijo `[AUTO]`
-   - Ejemplo: `[AUTO] Website Consultation - Rhinoplasty`
+1. **Opportunity Title**: `[AUTO]` prefix
+   - Example: `[AUTO] Website Consultation - Rhinoplasty`
 
-2. **Nota identificadora**: Primera nota contiene:
+2. **Identifier Note**: First note contains:
    ```
    [AUTO-CREATED]
    Source: Website Consultation Form
@@ -265,31 +265,31 @@ Los registros creados por este sistema se identifican por:
    Guest New: Yes
    ```
 
-## Centros de Zenoti
+## Zenoti Centers
 
-| Centro | ID | Uso |
+| Center | ID | Usage |
 |--------|-----|-----|
-| Beverly Hills, CA | `29e09227-b4f2-4387-88c3-21c4dc9db303` | Producción |
+| Beverly Hills, CA | `29e09227-b4f2-4387-88c3-21c4dc9db303` | Production |
 | Training Center | `df2d0e84-3a4d-49b8-b169-863673205ba3` | Sandbox/Testing |
 
-## Seguridad
+## Security
 
-- El sistema es **aditivo** - solo crea registros, no modifica ni elimina
-- Si el guest ya existe (por email), lo reutiliza
-- Modo `DRY_RUN=true` para testing sin escribir datos
-- Logs detallados para debugging
+- The system is **additive** - only creates records, doesn't modify or delete
+- If guest already exists (by email), it reuses them
+- `DRY_RUN=true` mode for testing without writing data
+- Detailed logs for debugging
 
 ## Troubleshooting
 
 ### Error: "Invalid mobile number. The phone number must have 9 digits"
-Zenoti requiere números de teléfono de 9 dígitos. El mapper intenta normalizar el formato.
+Zenoti requires 9-digit phone numbers. The mapper attempts to normalize the format.
 
 ### Error: "followup_date or disposition_id must be provided"
-El sistema automáticamente genera una fecha de seguimiento 3 días en el futuro.
+The system automatically generates a follow-up date 3 days in the future.
 
-### Las notas no aparecen en Zenoti
-El campo correcto es `notes` (plural), no `note`. Ya está corregido en el código.
+### Notes don't appear in Zenoti
+The correct field is `notes` (plural), not `note`. Already fixed in the code.
 
-## Licencia
+## License
 
-Privado - Radical Online
+Private - Radical Online
