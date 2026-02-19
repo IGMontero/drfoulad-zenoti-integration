@@ -1,0 +1,15 @@
+version: '3.3'
+services:
+  webhook:
+    restart: always
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      NODE_ENV: 'production'
+      ZENOTI_API_BASE_URL: 'https://api.zenoti.com/v1'
+      ZENOTI_API_KEY: 'your_api_key_here'
+      ZENOTI_APPLICATION_ID: 'your_app_id_here'
+      ZENOTI_SECRET_CODE: 'your_secret_code_here'
+      ZENOTI_DEFAULT_CENTER_ID: ''
+      LOG_LEVEL: 'info'

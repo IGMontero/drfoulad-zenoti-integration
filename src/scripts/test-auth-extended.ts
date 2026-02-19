@@ -22,8 +22,12 @@ const BASE_URLS = [
   `https://api.zenoti.com/${ACCOUNT_NAME}/v1`,
 ];
 
+type HeaderConfig = {
+  name: string;
+  headers: Record<string, string>;
+};
 // Different header combinations to try
-const HEADER_CONFIGS = [
+const HEADER_CONFIGS: HeaderConfig[] = [
   {
     name: 'API Key only',
     headers: {
@@ -60,7 +64,7 @@ const HEADER_CONFIGS = [
   },
 ];
 
-async function testEndpoint(baseUrl: string, config: { name: string; headers: Record<string, string> }) {
+async function testEndpoint(baseUrl: string, config: HeaderConfig) {
   try {
     const response = await axios.get(`${baseUrl}/centers`, {
       headers: {
@@ -68,7 +72,7 @@ async function testEndpoint(baseUrl: string, config: { name: string; headers: Re
         ...config.headers,
       },
       timeout: 10000,
-      validateStatus: () => true, // Accept any status
+      validateStatus: () => true,
     });
 
     return {
@@ -84,7 +88,12 @@ async function testEndpoint(baseUrl: string, config: { name: string; headers: Re
         data: { error: error.code, message: error.message },
       };
     }
-    return { status: 0, success: false, data: { error: String(error) } };
+
+    return {
+      status: 0,
+      success: false,
+      data: { error: String(error) },
+    };
   }
 }
 
